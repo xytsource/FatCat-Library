@@ -4,6 +4,7 @@
 
 Primera versión publicada. / First public version.
 
+- Ejecutable para Windows: ya no hace falta instalar Python. / Windows executable: Python is no longer required.
 - La biblioteca se guarda en la carpeta de datos del usuario. La carpeta `Data` anterior se copia sin modificarla. / The library lives in the user data folder. The old `Data` folder is copied and left untouched.
 - Las copias de seguridad ya no fallan si falta un PDF. / Backups no longer fail when a PDF is missing.
 - Avisos claros con el disco lleno o sin permisos. / Clear messages for full disks and missing permissions.

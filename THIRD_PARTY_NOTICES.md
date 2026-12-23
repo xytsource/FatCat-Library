@@ -1,17 +1,21 @@
-# Third-party dependencies / Dependencias de terceros
+# Componentes de terceros / Third-party components
 
-The MIT license applies to the original XYTSOURCE source code. This source ZIP does not distribute Qt binaries, Python or any dependency wheels.
+El código de FatCat Library usa la licencia MIT. El ZIP con el ejecutable incluye además estos componentes, cada uno con su propia licencia. / FatCat Library's own code is MIT licensed. The ZIP with the executable also includes these components, each under its own license.
 
-| Dependency | Version | Declared license |
+| Componente / Component | Versión / Version | Licencia / License |
 |---|---|---|
-| PySide6-Essentials | 6.12.1 | LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only |
-| PySide6-Addons | 6.12.1 | LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only |
-| PySide6-WebEngine | 6.12.1.140 | LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only |
-| PySide6-Pdf | 6.12.1.140 | LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only |
-| shiboken6 | 6.12.1 | LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only |
+| Qt, PySide6, shiboken6 | 6.12.1 | LGPL-3.0 |
+| Qt WebEngine, Qt PDF | 6.12.1 | LGPL-3.0, con / with Chromium y / and PDFium |
+| Python | 3.14 | PSF-2.0 |
+| PyInstaller (bootloader) | 6.22.3 | GPL-2.0 con excepción / with exception |
 
-Project: https://www.qt.io/qt-for-python
+Los textos de LGPL-3.0 y GPL-3.0 están en la carpeta `licenses`. La versión con ejecutable añade ahí la licencia de Python y los inventarios de componentes que publica Qt. / The LGPL-3.0 and GPL-3.0 texts are in the `licenses` folder. The executable version also adds the Python license and the component inventories published by Qt.
 
-Qt WebEngine includes Chromium. Qt PDF uses third-party components including PDFium. The licenses of the installed binary components are provided in their upstream packages and distributions. Before distributing an executable or bundled Qt libraries, verify the exact binary inventory, preserve relevant notices and license texts, provide applicable corresponding source and comply with LGPL obligations. This source-only preview is not a binary release.
+## Qt
 
-La licencia MIT aplica al código propio. Antes de distribuir ejecutables se deben revisar las licencias y avisos efectivos de todos los componentes binarios y cumplir las obligaciones LGPL correspondientes.
+FatCat usa Qt sin modificar, como bibliotecas separadas. Puedes reemplazarlas por versiones compatibles en `_internal/PySide6`, y está permitido hacer ingeniería inversa para depurar esos cambios. / FatCat uses unmodified Qt as separate libraries. You may replace them with compatible versions in `_internal/PySide6`, and reverse engineering for debugging such changes is allowed.
+
+- Código fuente de Qt / Qt source code: https://download.qt.io/official_releases/qt/
+- Código fuente de PySide6 / PySide6 source code: https://download.qt.io/official_releases/QtForPython/
+- Licencias de Chromium en Qt WebEngine / Chromium licenses in Qt WebEngine: https://doc.qt.io/qt-6/qtwebengine-licensing.html
+- Licencias de Qt PDF / Qt PDF licenses: https://doc.qt.io/qt-6/qtpdf-licensing.html

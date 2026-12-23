@@ -1,4 +1,5 @@
 import hashlib
+import importlib.metadata
 import shutil
 import subprocess
 import sys
@@ -6,6 +7,46 @@ import tempfile
 from pathlib import Path
 
 from fatcat import __version__
+
+PACKAGES = (
+    "PySide6-Essentials",
+    "PySide6-Addons",
+    "PySide6-Pdf",
+    "PySide6-WebEngine",
+    "shiboken6",
+)
+VERSION_INFO = """VSVersionInfo(
+  ffi=FixedFileInfo(filevers={numbers}, prodvers={numbers}),
+  kids=[
+    StringFileInfo([StringTable("040904B0", [
+      StringStruct("CompanyName", "XYTSOURCE"),
+      StringStruct("FileDescription", "FatCat Library"),
+      StringStruct("FileVersion", "{version}"),
+      StringStruct("LegalCopyright", "XYTSOURCE, MIT"),
+      StringStruct("OriginalFilename", "FatCatLibrary.exe"),
+      StringStruct("ProductName", "FatCat Library"),
+      StringStruct("ProductVersion", "{version}"),
+    ])]),
+    VarFileInfo([VarStruct("Translation", [1033, 1200])]),
+  ],
+)
+"""
+
+
+def write_version(path):
+    numbers = (*(int(n) for n in __version__.split(".")), 0)
+    path.write_text(
+        VERSION_INFO.format(numbers=numbers, version=__version__), encoding="utf-8"
+    )
+
+
+def copy_licenses(root, target):
+    shutil.copytree(root / "licenses", target)
+    shutil.copy2(Path(sys.base_prefix) / "LICENSE.txt", target / "Python.txt")
+    for name in PACKAGES:
+        for file in importlib.metadata.files(name) or ():
+            if file.name.endswith(".spdx") and "tools" not in file.name:
+                shutil.copy2(file.locate(), target / file.name)
 
 
 def build():
@@ -21,6 +62,7 @@ def build():
         raise SystemExit("Move the existing package to a safe location first.")
     with tempfile.TemporaryDirectory(dir=dist) as tmp:
         stage = Path(tmp)
+        write_version(stage / "version.txt")
         subprocess.run(
             [
                 sys.executable,
@@ -32,6 +74,9 @@ def build():
                 "FatCatLibrary",
                 "--icon",
                 str(root / "fatcat" / "assets" / "FatCat.ico"),
+                "--version-file",
+                str(stage / "version.txt"),
+                "--noupx",
                 "--add-data",
                 str(root / "fatcat" / "assets") + ":fatcat/assets",
                 "--distpath",
@@ -64,6 +109,7 @@ def build():
             "CHANGELOG.md",
         ):
             shutil.copy2(root / file, app / file)
+        copy_licenses(root, app / "licenses")
         package = Path(shutil.make_archive(str(stage / name), "zip", stage, app.name))
         with package.open("rb") as stream:
             checksum = hashlib.file_digest(stream, "sha256").hexdigest()

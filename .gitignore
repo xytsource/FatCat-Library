@@ -1,0 +1,15 @@
+.venv/
+Data/
+dist/
+build/
+__pycache__/
+*.py[cod]
+*.spec
+*.sqlite3
+*.sqlite3-*
+library.lock
+*.tmp
+.env
+
+.ruff_cache/
+.venv-build/

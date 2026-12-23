@@ -98,6 +98,13 @@ class Refinements(unittest.TestCase):
                 break
         return reader
 
+    def wait_page(self, reader, page):
+        for _ in range(100):
+            if reader.visible_page() == page == self.lib.book(self.bid)["page"]:
+                return
+            QTest.qWait(100)
+        self.fail(f"Page {page} not reached, viewer shows {reader.visible_page()}")
+
     def test_scrolling_and_resume(self):
         reader = self.reader()
         self.assertEqual(reader.visible_page(), 0)
@@ -126,17 +133,14 @@ class Refinements(unittest.TestCase):
         QTest.qWait(450)
         self.assertEqual(reader.visible_page(), saved)
         reader.open_at(0)
-        QTest.qWait(1250)
-        self.assertEqual(reader.visible_page(), 0)
-        self.assertEqual(self.lib.book(self.bid)["page"], 0)
+        self.wait_page(reader, 0)
         target = reader.view.focusProxy()
         QTest.mouseClick(
             target, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, pos
         )
         QTest.qWait(200)
         QTest.keyClick(target, Qt.Key.Key_End)
-        QTest.qWait(1100)
-        self.assertEqual(self.lib.book(self.bid)["page"], 2)
+        self.wait_page(reader, 2)
         self.assertEqual(self.lib.bookmarks(self.bid), [])
         reader.store_page(1)
         reader.close()

@@ -47,6 +47,7 @@ class GuiTests(unittest.TestCase):
             self.assertEqual(pdf.pageCount(), 3)
             self.assertFalse(render(pdf, 0, 300).isNull())
             pdf.close()
+            del pdf
             win = Window(library)
             win.show()
             self.app.processEvents()
@@ -123,6 +124,7 @@ class GuiTests(unittest.TestCase):
             original = render(doc, 1, 300).pixelColor(150, 150)
             self.assertGreater(original.red(), original.green() + 75)
             doc.close()
+            del doc
             cid = library.add_collection("Blue", "#0044CC")
             bid, _ = library.import_pdf(path, 2, cid)
             cached = QImage(480, 720, QImage.Format.Format_ARGB32)

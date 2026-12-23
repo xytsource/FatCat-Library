@@ -145,6 +145,8 @@ class Job(QThread):
             finally:
                 if doc is not None:
                     doc.close()
+                    # En Windows el PDF sigue en uso hasta que se destruye el documento.
+                    doc = None
 
 
 class Jobs:

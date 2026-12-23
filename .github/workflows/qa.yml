@@ -8,12 +8,11 @@ permissions:
 jobs:
   test:
     runs-on: windows-latest
-    env:
-      QT_QPA_PLATFORM: offscreen
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
       - run: python -m pip install -r requirements.txt
+      # Sin QT_QPA_PLATFORM=offscreen: en Windows ese modo no dibuja los PDF.
       - run: python -m unittest discover -s tests -v
